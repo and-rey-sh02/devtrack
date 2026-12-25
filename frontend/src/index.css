@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased tabular-nums;
+  }
+
+  input, textarea, select {
+    @apply min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-xs placeholder:text-slate-500 hover:border-slate-400 sm:text-sm;
+    min-height: 42px;
+  }
+
+  select {
+    @apply cursor-pointer px-2;
+  }
+
+  button {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium;
+  }
+
+  :is(input, textarea, select, button):focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    input, textarea, select, button, .task {
+      transition: background-color 160ms, border-color 160ms, box-shadow 160ms;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-xs;
+  }
+
+  .task:hover, .task:focus-within {
+    @apply border-indigo-200 shadow-sm;
+  }
+}
