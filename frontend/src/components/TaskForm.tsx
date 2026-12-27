@@ -45,11 +45,11 @@ function TaskForm( { onCreateTask, task, onUpdateTask, onCancel }: TaskFormProps
     return (
          <form 
          onSubmit={handleSubmit}
-         className="flex flex-col gap-4 panel p-5">
+         className="panel grid gap-4 p-4 sm:max-lg:grid-cols-2 xl:p-5">
 
-            <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-                <span className="text-indigo-600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 16l12-12 4 4-12 12H4zM13 7l4 4" /></svg></span>
-                {task ? "Edit Task" : "New Task"}
+            <h2 className="col-span-full flex items-center gap-3 border-b border-slate-100 pb-4 text-lg font-semibold tracking-tight">
+                <span className="rounded-lg bg-indigo-50 p-2 text-indigo-700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 16l12-12 4 4-12 12H4zM13 7l4 4" /></svg></span>
+                {task ? "Edit task" : "New task"}
             </h2>
 
             <div className="flex flex-col gap-2">
@@ -57,14 +57,14 @@ function TaskForm( { onCreateTask, task, onUpdateTask, onCancel }: TaskFormProps
                     htmlFor="title"
                     className="text-sm font-medium text-gray-700"
                 >
-                    Title *
+                    Title <span className="text-rose-700">*</span>
                 </label>
 
                 <input
                     id="title"
                     aria-invalid={!!error}
                     type="text"
-                    placeholder="Enter task title"
+                    placeholder="What needs to be done?"
                     value={title}
                     onChange={event => setTitle(event.target.value)}
                     required
@@ -87,11 +87,11 @@ function TaskForm( { onCreateTask, task, onUpdateTask, onCancel }: TaskFormProps
 
                 <textarea
                     id="description"
-                    placeholder="Enter task description"
+                    placeholder="Add context or details…"
                     value={description}
                     onChange={event => setDescription(event.target.value)}
                     rows={3}
-                    className="w-full resize-y"
+                    className="w-full resize-y sm:max-lg:h-[42px]"
                 />
             </div>
 
@@ -141,12 +141,12 @@ function TaskForm( { onCreateTask, task, onUpdateTask, onCancel }: TaskFormProps
                 </div>
             )}
 
-           <div className="flex gap-3">
+           <div className="flex gap-2 self-end">
                 {task && (
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="flex-1 border border-gray-300 text-gray-700 font-medium px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-100"
+                        className="border border-slate-300 text-slate-700 font-medium px-2 py-2 rounded-lg cursor-pointer hover:bg-gray-100"
                     >
                         Cancel
                     </button>
@@ -154,9 +154,9 @@ function TaskForm( { onCreateTask, task, onUpdateTask, onCancel }: TaskFormProps
 
                 <button
                     type="submit"
-                    className="flex-1 bg-indigo-600 text-white font-medium px-4 py-2 rounded-lg cursor-pointer hover:bg-indigo-700"
+                    className="grow bg-indigo-600 px-2 py-2 text-white shadow-sm hover:bg-indigo-700"
                 >
-                    {task ? "Save Changes" : "Create Task"}
+                    {task ? "Save changes" : "Create task"}
                 </button>
             </div>
 

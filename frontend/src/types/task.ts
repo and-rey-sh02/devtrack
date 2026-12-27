@@ -34,3 +34,5 @@ export interface TaskStatistics {
     byPriority: Record<TaskPriority, number>,
     completionRate: number
 }
+
+export type ViewMode = "list" | "board";

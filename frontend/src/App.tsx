@@ -1,40 +1,42 @@
-import { useState } from "react";
-import {
-  searchTasks,
-  filterTasks,
-  sortTasks,
-  getTaskStatistics
-} from "./services/taskService";
+import { useState, useEffect } from "react";
+import { getTaskStatistics } from "./services/taskService";
 import TaskList from "./components/TaskList";
 import TaskForm from "./components/TaskForm";
 import Dashboard from "./components/Dashboard";
+import TaskToolbar from "./components/TaskToolbar";
+import KanbanBoard from "./components/KanbanBoard";
 import {
   type UpdateTaskInput,
-  type TaskFilters,
+  type ViewMode,
   type TaskStatus,
-  type TaskPriority,
-  type TaskSortOptions,
-  type TaskSortBy,
-  type SortDirection,
 } from "./types/task";
-
-import { useTasks } from './hooks/useTasks'
+import { loadViewMode, saveViewMode } from "./services/storageService";
+import { useTasks } from "./hooks/useTasks";
+import { useTaskFilters } from "./hooks/useTaskFilters";
 
 function App() {
-  const {tasks, addTask, removeTask, editTask} = useTasks();
+  const { tasks, addTask, removeTask, editTask } = useTasks();
+  const {
+    searchQuery,
+    setSearchQuery,
+    filters,
+    sortOptions,
+    visibleTasks,
+    handleStatusFilter,
+    handlePriorityFilter,
+    handleSortBy,
+    handleSortDirection,
+    handleResetFilters,
+  } = useTaskFilters(tasks);
+
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filters, setFilters] = useState<TaskFilters>({});
-  const [sortOptions, setSortOptions] = useState<TaskSortOptions>({
-    sortBy: "createdAt",
-    direction: "desc",
-  });
+  const [viewMode, setViewMode] = useState<ViewMode>(loadViewMode);
+
+  useEffect(() => {
+    saveViewMode(viewMode);
+  }, [viewMode]);
 
   const editingTask = tasks.find((task) => task.id === editingTaskId);
-  const visibleTasks = sortTasks(
-    filterTasks(searchTasks(tasks, searchQuery), filters),
-    sortOptions,
-  );
   const statistics = getTaskStatistics(tasks);
 
   function handleDeleteTask(id: string) {
@@ -53,61 +55,69 @@ function App() {
   }
 
   function handleUpdateTask(id: string, updates: UpdateTaskInput) {
-    editTask(id, updates)
-
+    editTask(id, updates);
     setEditingTaskId(null);
   }
 
-  function handleStatusFilter(status: TaskStatus | undefined) {
-    setFilters((prev) => ({
-      ...prev,
-      status,
-    }));
-  }
-
-  function handlePriorityFilter(priority: TaskPriority | undefined) {
-    setFilters((prev) => ({
-      ...prev,
-      priority,
-    }));
-  }
-
-  function handleSortBy(sortBy: TaskSortBy) {
-    setSortOptions((prev) => ({
-      ...prev,
-      sortBy,
-    }));
-  }
-
-  function handleSortDirection(direction: SortDirection) {
-    setSortOptions((prev) => ({
-      ...prev,
-      direction,
-    }));
-  }
-
-  function handleResetFilters() {
-    setSearchQuery("");
-    setFilters({});
-    setSortOptions({ sortBy: "createdAt", direction: "desc" });
+  function handleTaskStatusChange(id: string, status: TaskStatus) {
+    editTask(id, { status });
   }
 
   return (
     <>
       <header className="border-b border-slate-200 bg-white">
-        <div className="shell flex h-16 items-center gap-4">
+        <div className="shell flex min-h-17 flex-wrap items-center gap-3 py-2">
           <span className="grid size-9 place-items-center rounded-xl bg-indigo-600 text-white">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 5l7 7-7 7M13 19h8" /></svg>
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 5l7 7-7 7M13 19h8" />
+            </svg>
           </span>
-          <span className="-ml-2 text-xl font-bold tracking-tight">DevTrack</span>
-          <span className="border-l border-slate-200 pl-4 text-sm text-slate-600">Workspace</span>
+          <span className="-ml-2 text-xl font-bold tracking-tight">
+            DevTrack
+          </span>
+          <span className="hidden sm:block border-l border-slate-200 pl-4 text-sm text-slate-600">
+            Workspace
+          </span>
+          <div role="group" aria-label="Task view" className="ml-auto flex rounded-xl bg-slate-100 p-1">
+            <button
+              type="button"
+              aria-pressed={viewMode === "list"}
+              onClick={() => setViewMode("list")}
+              className="view-tab"
+            >
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" /></svg>
+              List
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={viewMode === "board"}
+              onClick={() => setViewMode("board")}
+              className="view-tab"
+            >
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M4 4v16M12 4v9M20 4v13" /></svg>
+              Board
+            </button>
+          </div>
         </div>
       </header>
-      <main className="shell py-7">
-        <h1 className="mb-5 text-3xl font-semibold tracking-tight">Task dashboard</h1>
+      <main className="shell py-6">
+        <h1 className="mb-5 text-2xl font-semibold tracking-tight">
+          Workspace overview
+        </h1>
         <Dashboard statistics={statistics} />
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[19rem_minmax(0,1fr)]">
-          <aside className="lg:sticky lg:top-5 lg:max-h-[calc(100dvh-2.5rem)] lg:overflow-auto">
+        <div className="mt-6 grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)]">
+          <aside className="lg:sticky lg:top-5 lg:max-h-[calc(100dvh-2.5rem)] lg:overflow-auto rounded-2xl">
             <TaskForm
               onCreateTask={addTask}
               onUpdateTask={handleUpdateTask}
@@ -117,93 +127,60 @@ function App() {
             />
           </aside>
           <section className="min-w-0">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-xl font-semibold tracking-tight">Tasks</h2>
-              <div className="relative w-full sm:w-64">
-                <span className="absolute left-3 top-3 text-slate-500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6" /></svg></span>
-                <input
-                  type="search" aria-label="Search tasks"
-                  placeholder="Search tasks..."
-                  value={searchQuery}
-                  onChange={(event) => setSearchQuery(event.target.value)}
-                  className="w-full pl-10"
-                />
-            </div>
-            </div>
-            <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
-              <select
-                value={filters.status ?? ""}
-                onChange={(event) =>
-                  handleStatusFilter(
-                    (event.target.value || undefined) as TaskStatus | undefined,
-                  )
-                }
-                aria-label="Filter by status"
-              >
-                <option value="">All statuses</option>
-                <option value="todo">To Do</option>
-                <option value="in_progress">In Progress</option>
-                <option value="done">Done</option>
-              </select>
-
-              <select
-                value={filters.priority ?? ""}
-                onChange={(event) =>
-                  handlePriorityFilter(
-                    (event.target.value || undefined) as TaskPriority | undefined,
-                  )
-                }
-                aria-label="Filter by priority"
-              >
-                <option value="">All priorities</option>
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-              </select>
-
-              <select
-                value={sortOptions.sortBy}
-                onChange={(event) => handleSortBy(event.target.value as TaskSortBy)}
-                aria-label="Sort by"
-              >
-                <option value="createdAt">Date created</option>
-                <option value="priority">Priority</option>
-                <option value="title">Title</option>
-              </select>
-
-              <select
-                value={sortOptions.direction}
-                onChange={(event) =>
-                  handleSortDirection(event.target.value as SortDirection)
-                }
-                aria-label="Sort direction"
-              >
-                <option value="asc">Ascending</option>
-                <option value="desc">Descending</option>
-              </select>
-
-            </div>
-            <div className="my-2 flex items-center justify-between text-sm text-slate-600">
-              <p role="status">Showing {visibleTasks.length} of {tasks.length} tasks</p>
-              <button type="button" onClick={handleResetFilters} className="text-indigo-700 hover:bg-indigo-50">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></svg>
-                Reset filters
-              </button>
-            </div>
+            <TaskToolbar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              filters={filters}
+              sortOptions={sortOptions}
+              onStatusChange={handleStatusFilter}
+              onPriorityChange={handlePriorityFilter}
+              onSortByChange={handleSortBy}
+              onSortDirectionChange={handleSortDirection}
+              onResetFilters={handleResetFilters}
+              visibleCount={visibleTasks.length}
+              totalCount={tasks.length}
+            />
             {!visibleTasks.length && (
               <div className="panel grid justify-items-center gap-2 px-4 py-12 text-center">
-                <span className="rounded-full bg-indigo-50 p-4 text-indigo-700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 14l4-10h10l4 10v6H3zM3 14h6l1 2h4l1-2h6" /></svg></span>
-                <h3 className="font-semibold">{tasks.length ? "No matching tasks" : "No tasks yet"}</h3>
+                <span className="rounded-full bg-indigo-50 p-4 text-indigo-700">
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 14l4-10h10l4 10v6H3zM3 14h6l1 2h4l1-2h6" />
+                  </svg>
+                </span>
+                <h3 className="font-semibold">
+                  {tasks.length ? "No matching tasks" : "No tasks yet"}
+                </h3>
                 <p className="text-sm text-slate-600">
-                  {tasks.length ? "Try another search or reset the filters." : "Create your first task to get started."}
+                  {tasks.length
+                    ? "Try another search or reset the filters."
+                    : "Create your first task to get started."}
                 </p>
               </div>
             )}
-            <TaskList
-              tasks={visibleTasks}
-              onDeleteTask={handleDeleteTask}
-              onEditTask={handleEditTask}
-            />
+            {viewMode === "list" ? (
+              <TaskList
+                tasks={visibleTasks}
+                onDeleteTask={handleDeleteTask}
+                onEditTask={handleEditTask}
+              />
+            ) : (
+              <KanbanBoard
+                tasks={visibleTasks}
+                onDeleteTask={handleDeleteTask}
+                onEditTask={handleEditTask}
+                onStatusChange={handleTaskStatusChange}
+              />
+            )}
           </section>
         </div>
       </main>

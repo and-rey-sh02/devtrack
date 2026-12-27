@@ -1,5 +1,6 @@
-import { type Task } from "../types/task";
+import { type Task, type ViewMode } from "../types/task";
 
+const VIEW_MODE_KEY = "devtrack_view_mode";
 const STORAGE_KEY = 'devtrack_tasks';
 
 export function saveTasks(tasks: Task[]): void {
@@ -31,4 +32,23 @@ export function loadTasks(): Task[] | null {
         console.error("Failed to load tasks", error);
         return null;
     }
+}
+
+export function saveViewMode(viewMode: ViewMode): void {
+  try {
+    localStorage.setItem(VIEW_MODE_KEY, viewMode);
+  } catch (error) {
+    console.error("Failed to save view mode", error);
+  }
+}
+
+export function loadViewMode(): ViewMode {
+  try {
+    const value = localStorage.getItem(VIEW_MODE_KEY);
+
+    return value === "board" ? "board" : "list";
+  } catch (error) {
+    console.error("Failed to load view mode", error);
+    return "list";
+  }
 }

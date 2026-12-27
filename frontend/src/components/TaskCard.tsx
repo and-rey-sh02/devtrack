@@ -7,29 +7,29 @@ interface TaskCardProps {
 }
 
 const statusStyles: Record<TaskStatus, string> = {
-    todo: "bg-gray-50 text-gray-700",
-    in_progress: "bg-blue-50 text-blue-700",
-    done: "bg-green-50 text-green-700"
+    todo: "bg-slate-100 text-slate-700",
+    in_progress: "bg-amber-50 text-amber-800",
+    done: "bg-emerald-50 text-emerald-800"
 }
 
 const priorityStyles: Record<TaskPriority, string> = {
     low: "bg-sky-50 text-sky-800",
-    medium: "bg-amber-50 text-amber-700",
+    medium: "bg-orange-50 text-orange-800",
     high: "bg-red-50 text-red-700"
 }
 
 function TaskCard({ task, onDeleteTask, onEditTask }: TaskCardProps) {
     return(
-        <div className="panel task grid items-center gap-3 p-4 sm:grid-cols-[1fr_auto]">
+        <div className="panel task">
             <div className="min-w-0 [overflow-wrap:anywhere]">
                 <h3 className="font-semibold">{task.title}</h3>
                 {task.description && <p className="mt-1 text-sm text-slate-600">{task.description}</p>}
-                <div className="mt-2 flex flex-wrap gap-2 capitalize">
-                <span className={`px-2 py-1 rounded-md text-xs font-medium w-fit ${statusStyles[task.status]}`}>{{todo: "To Do", in_progress: "In Progress", done: "Done"}[task.status]}</span>
-                <span className={`px-2 py-1 rounded-md text-xs font-medium w-fit ${priorityStyles[task.priority]}`}>{task.priority}</span>
+                <div className="mt-3 flex flex-wrap gap-2 capitalize">
+                <span className={`badge ${statusStyles[task.status]}`}>{{todo: "To Do", in_progress: "In Progress", done: "Done"}[task.status]}</span>
+                <span className={`badge ${priorityStyles[task.priority]}`}><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 21V4c5-4 9 4 15 0v11c-6 4-10-4-15 0" /></svg>{task.priority}</span>
                 </div>
             </div>
-            <div className="flex gap-1">
+            <div className="actions flex gap-1">
                 <button
                     type="button"
                     className="text-slate-700 hover:bg-slate-100"
@@ -42,7 +42,7 @@ function TaskCard({ task, onDeleteTask, onEditTask }: TaskCardProps) {
 
                 <button
                     type="button"
-                    className="text-red-700 hover:bg-red-50"
+                    className="text-rose-700 hover:bg-rose-50"
                     aria-label={`Delete ${task.title}`}
                     onClick={() => onDeleteTask(task.id)}
                 >
