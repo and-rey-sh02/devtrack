@@ -28,7 +28,12 @@ function DraggableTaskCard({
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="relative draggable" data-dragging={isDragging}>
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="relative draggable"
+      data-dragging={isDragging}
+    >
       <button
         type="button"
         {...attributes}

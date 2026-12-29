@@ -88,14 +88,28 @@ function App() {
           <span className="hidden sm:block border-l border-slate-200 pl-4 text-sm text-slate-600">
             Workspace
           </span>
-          <div role="group" aria-label="Task view" className="ml-auto flex rounded-xl bg-slate-100 p-1">
+          <div
+            role="group"
+            aria-label="Task view"
+            className="ml-auto flex rounded-xl bg-slate-100 p-1"
+          >
             <button
               type="button"
               aria-pressed={viewMode === "list"}
               onClick={() => setViewMode("list")}
               className="view-tab"
             >
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" /></svg>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              >
+                <path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" />
+              </svg>
               List
             </button>
 
@@ -105,7 +119,17 @@ function App() {
               onClick={() => setViewMode("board")}
               className="view-tab"
             >
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M4 4v16M12 4v9M20 4v13" /></svg>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              >
+                <path d="M4 4v16M12 4v9M20 4v13" />
+              </svg>
               Board
             </button>
           </div>

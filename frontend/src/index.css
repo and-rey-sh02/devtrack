@@ -3,10 +3,17 @@
 @layer base {
   body {
     @apply bg-[#f7f8fc] text-slate-900 antialiased tabular-nums;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:
+      Inter,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
   }
 
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     @apply min-h-[42px] min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-xs placeholder:text-slate-500 hover:border-slate-400 focus:border-indigo-600 sm:text-sm;
   }
 
@@ -17,7 +24,10 @@
   }
 
   @media (forced-colors: active) {
-    select { appearance: auto; background-image: none; }
+    select {
+      appearance: auto;
+      background-image: none;
+    }
   }
 
   button {
@@ -29,8 +39,16 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    input, textarea, select, button, .task {
-      transition: background-color 160ms, border-color 160ms, box-shadow 160ms, color 160ms;
+    input,
+    textarea,
+    select,
+    button,
+    .task {
+      transition:
+        background-color 160ms,
+        border-color 160ms,
+        box-shadow 160ms,
+        color 160ms;
     }
   }
 }
@@ -52,7 +70,8 @@
     @apply bg-white text-indigo-700 shadow-sm;
   }
 
-  .metric, .badge {
+  .metric,
+  .badge {
     @apply inline-flex items-center gap-1.5 font-medium;
   }
 
@@ -60,7 +79,8 @@
     @apply rounded-lg px-2 py-1 text-xs;
   }
 
-  .metric::before, .badge:first-child::before {
+  .metric::before,
+  .badge:first-child::before {
     content: "";
     @apply size-1.5 rounded-full bg-current;
   }
@@ -69,7 +89,8 @@
     @apply grid min-w-0 items-center gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto];
   }
 
-  .task:hover, .task:focus-within {
+  .task:hover,
+  .task:focus-within {
     @apply border-indigo-200 shadow-sm;
   }
 
@@ -98,7 +119,12 @@
   }
 
   @media (max-width: 379px) {
-    select { @apply pl-2 pr-7 text-sm; background-position: right 6px center; }
-    .view-tab svg { display: none; }
+    select {
+      @apply pl-2 pr-7 text-sm;
+      background-position: right 6px center;
+    }
+    .view-tab svg {
+      display: none;
+    }
   }
 }

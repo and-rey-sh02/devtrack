@@ -31,7 +31,9 @@ function KanbanColumn({
     <section
       ref={setNodeRef}
       className={`min-w-0 rounded-2xl border p-2.5 md:min-h-72 motion-safe:transition-colors ${
-        isOver ? "border-indigo-400 bg-indigo-50 ring-2 ring-indigo-300" : "border-slate-200 bg-slate-100"
+        isOver
+          ? "border-indigo-400 bg-indigo-50 ring-2 ring-indigo-300"
+          : "border-slate-200 bg-slate-100"
       }`}
     >
       <div className="mb-3 mt-1 flex px-1 text-sm items-center gap-2">
@@ -56,7 +58,9 @@ function KanbanColumn({
       </div>
 
       {!tasks.length && (
-        <p className="rounded-xl border border-dashed border-slate-300 px-2 py-7 text-center text-sm text-slate-600">{isOver ? "Release to move here" : "No visible tasks"}</p>
+        <p className="rounded-xl border border-dashed border-slate-300 px-2 py-7 text-center text-sm text-slate-600">
+          {isOver ? "Release to move here" : "No visible tasks"}
+        </p>
       )}
     </section>
   );
