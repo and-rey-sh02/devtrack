@@ -14,9 +14,3 @@ export interface Task {
   updatedAt: string;
 }
 
-export type CreateTaskInput = Pick<Task, "title" | "description"> &
-  Partial<Pick<Task, "priority">>;
-
-export type UpdateTaskInput = Partial<
-  Pick<Task, "title" | "description" | "status" | "priority">
->;
